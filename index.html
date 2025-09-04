@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Bay Lắc Cực Đẹp</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      overflow: hidden;
+      background: linear-gradient(270deg, #ff00cc, #3333ff, #00ffcc, #ff3300);
+      background-size: 800% 800%;
+      animation: bgmove 10s ease infinite;
+      text-align: center;
+    }
+
+    @keyframes bgmove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      padding: 50px 20px;
+      font-size: 3em;
+      font-weight: bold;
+      animation: disco 2s infinite;
+    }
+
+    @keyframes disco {
+      0% { color: #ff0080; transform: scale(1) rotate(0deg); }
+      25% { color: #00ffcc; transform: scale(1.2) rotate(5deg); }
+      50% { color: #ffff00; transform: scale(1) rotate(-5deg); }
+      75% { color: #ff3300; transform: scale(1.2) rotate(5deg); }
+      100% { color: #ff0080; transform: scale(1) rotate(0deg); }
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 30px;
+      background: #ff0080;
+      color: white;
+      border-radius: 50px;
+      font-size: 1.5em;
+      font-weight: bold;
+      text-decoration: none;
+      box-shadow: 0 0 20px #ff0080, 0 0 40px #ff0080;
+      animation: pulse 1s infinite alternate;
+    }
+
+    @keyframes pulse {
+      from { transform: scale(1); box-shadow: 0 0 20px #ff0080, 0 0 40px #ff0080; }
+      to { transform: scale(1.2); box-shadow: 0 0 60px #00ffcc, 0 0 100px #ffff00; }
+    }
+
+    section {
+      padding: 60px 20px;
+      font-size: 1.3em;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    footer {
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.3);
+      font-size: 1em;
+    }
+
+    /* Pháo sáng neon bay tung tóe */
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.8;
+      animation: fly 3s linear forwards;
+    }
+
+    @keyframes fly {
+      from { transform: translate(0,0) scale(1); opacity: 1; }
+      to { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>💥 Web Bay Lắc WOW 💥</header>
+
+  <section>
+    <p>Quảng cáo, landing page, web cực đẹp ✨</p>
+    <p>Bay lắc giật giật, hiệu ứng disco, neon 🔥</p>
+    <a href="#" class="btn">Thuê Làm Web Ngay 🚀</a>
+  </section>
+
+  <footer>
+    © 2025 Web Đẹp Studio 🎶 Đỉnh cao bay lắc
+  </footer>
+
+  <script>
+    // Tạo hiệu ứng pháo sáng ngẫu nhiên
+    function createParticle() {
+      const particle = document.createElement("div");
+      particle.classList.add("particle");
+      const size = Math.random() * 10 + 5;
+      particle.style.width = `${size}px`;
+      particle.style.height = `${size}px`;
+      particle.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+      particle.style.left = Math.random() * window.innerWidth + "px";
+      particle.style.top = Math.random() * window.innerHeight + "px";
+      particle.style.setProperty("--x", `${(Math.random() - 0.5) * 400}px`);
+      particle.style.setProperty("--y", `${(Math.random() - 0.5) * 400}px`);
+      document.body.appendChild(particle);
+      setTimeout(() => particle.remove(), 3000);
+    }
+    setInterval(createParticle, 200);
+  </script>
+</body>
+</html>
